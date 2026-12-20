@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Sir Ji 🎄❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+    background:
+      radial-gradient(ellipse at top, #245c42, transparent 65%),
+      linear-gradient(135deg, #061b13, #103d2b, #071a13);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* Background stars */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(#fff 1px, transparent 1px),
+      radial-gradient(#e8c878 1px, transparent 1px);
+    background-size: 65px 65px, 110px 110px;
+    opacity: 0.35;
+    z-index: 0;
+}
+
+/* Snow */
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 5;
+    animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh) translateX(40px);
+        opacity: 0.2;
+    }
+}
+
+/* Main container */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Christmas lights */
+
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 3;
+    padding: 10px 0;
+    pointer-events: none;
+}
+
+.bulb {
+    width: 11px;
+    height: 15px;
+    border-radius: 50%;
+    animation: glow 1s infinite alternate;
+}
+
+.bulb:nth-child(odd) {
+    background: #ffdf70;
+    box-shadow: 0 0 15px #ffdf70;
+}
+
+.bulb:nth-child(even) {
+    background: #ff4e4e;
+    box-shadow: 0 0 15px #ff4e4e;
+}
+
+@keyframes glow {
+    from { opacity: 0.5; }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* Christmas tree */
+
+.tree {
+    font-size: 65px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 15px #d5b45a);
+}
+
+.small {
+    color: #e9d18b;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(38px, 9vw, 68px);
+    color: #f6d98b;
+    text-shadow: 0 0 20px #c89b3c;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 17px;
+    color: #e6f2e8;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+/* Birthday card */
+
+.card {
+    width: 100%;
+    max-width: 550px;
+    padding: 35px 25px;
+    border: 1px solid rgba(230,200,120,0.5);
+    border-radius: 22px;
+    background: rgba(5,35,23,0.8);
+    box-shadow:
+        0 0 35px rgba(218,174,75,0.12),
+        inset 0 0 25px rgba(255,255,255,0.03);
+}
+
+.card h2 {
+    color: #f6d98b;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.card p {
+    color: #e6f2e8;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 28px;
+    padding: 15px 28px;
+    border: 1px solid #f4d58b;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #a72d30, #d09b39);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #d5ae58;
+}
+
+/* Secret message */
+
+#message {
+    display: none;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid #8b713c;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.footer {
+    margin-top: 30px;
+    color: #e9d18b;
+    font-size: 13px;
+}
+
+/* Floating Christmas elements */
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: floatUp 8s linear forwards;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Countdown screen */
+
+#countdown-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    background:
+      radial-gradient(ellipse at top, #245c42, transparent 65%),
+      linear-gradient(135deg, #061b13, #103d2b, #071a13);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.countdown-content {
+    width: 100%;
+    max-width: 600px;
+}
+
+.countdown-tree {
+    font-size: 75px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px #d5b45a);
+}
+
+.countdown-title {
+    font-size: clamp(30px, 7vw, 48px);
+    color: #f6d98b;
+    text-shadow: 0 0 20px #c89b3c;
+    margin-bottom: 15px;
+}
+
+.countdown-subtitle {
+    color: #e6f2e8;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.countdown-box {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.time-box {
+    padding: 20px 5px;
+    border: 1px solid rgba(230,200,120,0.5);
+    border-radius: 15px;
+    background: rgba(5,35,23,0.8);
+    box-shadow: 0 0 20px rgba(218,174,75,0.1);
+}
+
+.time-box span {
+    display: block;
+    font-size: clamp(25px, 6vw, 42px);
+    color: #f6d98b;
+    font-weight: bold;
+}
+
+.time-box small {
+    color: #e6f2e8;
+    font-size: 11px;
+}
+
+.countdown-footer {
+    color: #e9d18b;
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+/* Celebration */
+
+#celebration {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+.firework {
+    position: absolute;
+    font-size: 45px;
+    animation: burst 1.5s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    40% {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+
+@media(max-width:480px) {
+    .card {
+        padding: 28px 18px;
+    }
+
+    .small {
+        letter-spacing: 2px;
+        font-size: 10px;
+    }
+
+    .countdown-box {
+        gap: 6px;
+    }
+
+    .time-box {
+        padding: 16px 3px;
+    }
+
+    .time-box small {
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- Christmas lights -->
+
+<div class="lights">
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+</div>
+
+<!-- COUNTDOWN SCREEN -->
+
+<div id="countdown-screen">
+
+    <div class="countdown-content">
+
+        <div class="countdown-tree">🎄</div>
+
+        <div class="small">
+            A SPECIAL CHRISTMAS SURPRISE
+        </div>
+
+        <h1 class="countdown-title">
+            Something Special Is Coming!
+        </h1>
+
+        <div class="countdown-subtitle">
+            Dear Sir Ji ❤️<br>
+            A beautiful surprise is waiting for you.
+            <br>
+            But first... let's wait for your special day! 🎁
+        </div>
+
+        <div class="countdown-box">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <div class="countdown-footer">
+            🎅 Counting every second until your birthday!
+            <br>
+            🎄 25 December 🎄
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BIRTHDAY SCREEN -->
+
+<div class="container" style="display:none;">
+
+    <div class="tree">🎄</div>
+
+    <div class="small">
+        A CHRISTMAS SURPRISE FOR SOMEONE SPECIAL
+    </div>
+
+    <h1>Happy Birthday Sanhu!</h1>
+
+    <div class="subtitle">
+        A little Christmas magic...<br>
+        A very special day...<br>
+        And one very special person. ❤️
+    </div>
+
+    <div class="card">
+
+        <h2>Dear Sir Ji 🎅</h2>
+
+        <p>
+            It's Christmas, but there's another reason
+            to celebrate today!
+            <br><br>
+            Because the world got someone special
+            on this very beautiful day.
+            <br><br>
+            And that someone is YOU! ❤️
+        </p>
+
+        <button onclick="showMessage()">
+            Open Your Special Gift 🎁
+        </button>
+
+        <div id="message">
+
+            <h2>Happy Birthday, Sir Ji! ❤️</h2>
+
+            <p>
+                🥹❤️
+                <br><br>
+                May your life be as magical as Christmas,
+                as bright as the Christmas lights,
+                and as beautiful as a sky full of stars.
+                <br><br>
+                May you always find happiness,
+                success and countless reasons to smile.
+                <br><br>
+                You deserve all the beautiful things
+                life has to offer.
+                <br><br>
+                Merry Christmas & Happy Birthday! 🎄
+                <br><br>
+                With lots of love,
+                <br>
+                Yours Jessu❤️
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with love, just for Sir ❤️
+        <br><br>
+        🎄 25 December 🎄
+    </div>
+
+</div>
+
+<!-- FIREWORKS LAYER -->
+
+<div id="celebration"></div>
+
+<script>
+
+// SPECIAL MESSAGE
+
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+}
+
+
+// SNOWFALL
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    snow.style.animationDuration =
+        (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 11000);
+}
+
+setInterval(createSnow, 250);
+
+
+// FLOATING CHRISTMAS ELEMENTS
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+
+    heart.innerHTML = ["❤️", "🎄", "✨", "❄️", "🎁"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 800);
+
+
+// FIREWORKS AND CONFETTI
+
+let celebrationStarted = false;
+
+function celebrateSirJi() {
+
+    if (celebrationStarted) return;
+
+    celebrationStarted = true;
+
+    const layer = document.getElementById("celebration");
+
+    layer.style.display = "block";
+
+    const colors = [
+        "#ff3333",
+        "#ffd700",
+        "#ffffff",
+        "#20c878",
+        "#ff8c42"
+    ];
+
+    // CONFETTI
+
+    for (let i = 0; i < 150; i++) {
+
+        setTimeout(() => {
+
+            const piece = document.createElement("div");
+
+            piece.className = "confetti";
+
+            piece.style.left = Math.random() * 100 + "vw";
+
+            piece.style.background =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            piece.style.animationDuration =
+                (3 + Math.random() * 3) + "s";
+
+            layer.appendChild(piece);
+
+            setTimeout(() => piece.remove(), 6500);
+
+        }, i * 20);
+    }
+
+    // FIREWORKS
+
+    const emojis = ["🎆", "🎇", "✨", "🎄", "💖"];
+
+    for (let i = 0; i < 25; i++) {
+
+        setTimeout(() => {
+
+            const firework = document.createElement("div");
+
+            firework.className = "firework";
+
+            firework.innerText =
+                emojis[Math.floor(Math.random() * emojis.length)];
+
+            firework.style.left = Math.random() * 90 + "vw";
+
+            firework.style.top = Math.random() * 75 + "vh";
+
+            layer.appendChild(firework);
+
+            setTimeout(() => firework.remove(), 1600);
+
+        }, i * 300);
+    }
+}
+
+
+// COUNTDOWN TIMER
+
+// 25 December 2026, 12:00 AM Indian Standard Time
+
+const birthdayDate = new Date(
+    "2026-12-25T00:00:00+05:30"
+).getTime();
+
+let countdownInterval;
+
+function updateCountdown() {
+
+    const now = Date.now();
+
+    const distance = birthdayDate - now;
+
+    // BIRTHDAY HAS ARRIVED
+
+    if (distance <= 0) {
+
+        clearInterval(countdownInterval);
+
+        document.getElementById("countdown-screen").style.display = "none";
+
+        document.querySelector(".container").style.display = "flex";
+
+        celebrateSirJi();
+
+        return;
+    }
+
+    // CALCULATE TIME
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
+
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+    );
+
+    // DISPLAY TIME
+
+    document.getElementById("days").innerText =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").innerText =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").innerText =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").innerText =
+        String(seconds).padStart(2, "0");
+}
+
+
+// START COUNTDOWN
+
+updateCountdown();
+
+if (Date.now() < birthdayDate) {
+
+    countdownInterval = setInterval(
+        updateCountdown,
+        1000
+    );
+
+}
+
+</script>
+
+</body>
+</html>
