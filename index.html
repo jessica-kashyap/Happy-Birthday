@@ -451,6 +451,10 @@ button:hover {
 
     <h1>Happy Birthday Sanhu!</h1>
 
+<button onclick="playBirthdayManually()">
+    🎂 Play Birthday Song 🎶
+</button>
+    
     <div class="subtitle">
         A little Christmas magic...<br>
         A very special day...<br>
@@ -786,6 +790,18 @@ if (Date.now() < birthdayDate) {
     );
 }
 
+    function playBirthdayManually() {
+    const music = document.getElementById("siteMusic");
+
+    music.pause();
+    music.src = "birthday.mp3";
+    music.load();
+
+    music.play().catch(error => {
+        console.log("Music could not play:", error);
+    });
+}
+    
 </script>
 
 </body>
