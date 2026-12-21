@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -101,11 +100,89 @@ body {
     to { opacity: 1; transform: scale(1.2); }
 }
 
-/* Christmas tree */
+/* Christmas tree: gentle sway, warm halo and falling branch glitter */
+.tree-stage {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    isolation: isolate;
+    margin: 8px 0 18px;
+    padding: 22px 34px 18px;
+}
+.tree-stage::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 210px;
+    z-index: -2;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(255,214,112,.34) 0%, rgba(255,190,72,.15) 38%, transparent 72%);
+    filter: blur(13px);
+    animation: haloPulse 3.2s ease-in-out infinite;
+}
+.tree-stage::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 190px;
+    height: 22px;
+    bottom: 4px;
+    border-radius: 50%;
+    background: rgba(255,205,104,.24);
+    filter: blur(12px);
+}
 .tree {
-    font-size: 65px;
-    margin-bottom: 12px;
-    filter: drop-shadow(0 0 15px #d5b45a);
+    position: relative;
+    display: inline-block;
+    font-size: clamp(76px, 12vw, 112px);
+    line-height: 1.1;
+    transform-origin: 50% 88%;
+    animation: treeSway 5.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(255,210,105,.65))
+            drop-shadow(0 0 28px rgba(255,190,70,.3));
+}
+.tree-star {
+    position: absolute;
+    z-index: 3;
+    top: 2px;
+    left: 50%;
+    font-size: 29px;
+    color: #ffeaa0;
+    text-shadow: 0 0 7px #fff2b0, 0 0 18px #ffc94d, 0 0 30px #ffad32;
+    transform-origin: 50% 50%;
+    animation: starTurn 7s linear infinite, starPulse 1.8s ease-in-out infinite;
+}
+.tree-glitter {
+    position: absolute;
+    z-index: 4;
+    top: 25%;
+    left: var(--x);
+    color: #ffe9a3;
+    font-size: var(--size);
+    pointer-events: none;
+    text-shadow: 0 0 8px #fff2bd, 0 0 15px #ffc44f;
+    animation: branchGlitter var(--duration) ease-in forwards;
+}
+@keyframes treeSway {
+    0%, 100% { transform: rotate(-2.2deg) translateX(-2px); }
+    50% { transform: rotate(2.2deg) translateX(2px); }
+}
+@keyframes haloPulse {
+    0%, 100% { opacity: .65; transform: scale(.92); }
+    50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes starTurn {
+    0% { rotate: 0deg; }
+    100% { rotate: 360deg; }
+}
+@keyframes starPulse {
+    0%, 100% { scale: .88; filter: brightness(.9); }
+    50% { scale: 1.16; filter: brightness(1.5); }
+}
+@keyframes branchGlitter {
+    0% { opacity: 0; transform: translate3d(0,0,0) scale(.5) rotate(0); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(var(--drift), 125px, 0) scale(.15) rotate(180deg); }
 }
 
 .small {
@@ -292,11 +369,22 @@ button:hover {
     margin-top: 25px;
 }
 
-/* Celebration */
+/* Midnight celebration layers */
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: none;
+}
+.container.celebration-mode { z-index: 2; }
+.container.celebration-mode .card { position: relative; z-index: 2; }
 #celebration {
     position: fixed;
     inset: 0;
-    z-index: 10;
+    z-index: 3;
     display: none;
     pointer-events: none;
     overflow: hidden;
@@ -336,6 +424,11 @@ button:hover {
         transform: scale(2.5);
         opacity: 0;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tree, .tree-stage::before, .tree-star { animation-duration: 14s; }
+    .tree-glitter { animation-duration: 3.5s; }
 }
 
 /* Mobile */
@@ -443,7 +536,10 @@ button:hover {
 <!-- BIRTHDAY SCREEN -->
 <div class="container" style="display:none;">
 
-    <div class="tree">🎄</div>
+    <div class="tree-stage" id="treeStage" aria-label="Glowing Christmas tree">
+        <div class="tree">🎄</div>
+        <div class="tree-star">★</div>
+    </div>
 
     <div class="small">
         A CHRISTMAS SURPRISE FOR SOMEONE SPECIAL
@@ -515,7 +611,10 @@ button:hover {
 
 </div>
 
-<!-- FIREWORKS LAYER -->
+<!-- REALISTIC FIREWORKS BACKGROUND -->
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+<!-- GLITTER / CONFETTI LAYER -->
 <div id="celebration"></div>
 
 <!-- BACKGROUND MUSIC -->
@@ -583,77 +682,113 @@ function createHeart() {
 setInterval(createHeart, 800);
 
 
-// FIREWORKS AND CONFETTI
+// MIDNIGHT FIREWORKS + TREE GLITTER
 let celebrationStarted = false;
+let fireworksFrame = null;
+let fireworksTimer = null;
+let fireworksParticles = [];
+let fireworksCanvas, fireworksCtx;
 
-function celebrateSirJi() {
+function resizeFireworksCanvas() {
+    if (!fireworksCanvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fireworksCanvas.width = Math.floor(window.innerWidth * dpr);
+    fireworksCanvas.height = Math.floor(window.innerHeight * dpr);
+    fireworksCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
 
-    if (celebrationStarted) return;
-
-    celebrationStarted = true;
-
-    const layer = document.getElementById("celebration");
-
-    layer.style.display = "block";
-
-    const colors = [
-        "#ff3333",
-        "#ffd700",
-        "#ffffff",
-        "#20c878",
-        "#ff8c42"
-    ];
-
-    // CONFETTI
-    for (let i = 0; i < 150; i++) {
-
-        setTimeout(() => {
-
-            const piece = document.createElement("div");
-
-            piece.className = "confetti";
-
-            piece.style.left = Math.random() * 100 + "vw";
-
-            piece.style.background =
-                colors[Math.floor(Math.random() * colors.length)];
-
-            piece.style.animationDuration =
-                (3 + Math.random() * 3) + "s";
-
-            layer.appendChild(piece);
-
-            setTimeout(() => piece.remove(), 6500);
-
-        }, i * 20);
-    }
-
-    // FIREWORKS
-    const emojis = ["🎆", "🎇", "✨", "🎄", "💖"];
-
-    for (let i = 0; i < 25; i++) {
-
-        setTimeout(() => {
-
-            const firework = document.createElement("div");
-
-            firework.className = "firework";
-
-            firework.innerText =
-                emojis[Math.floor(Math.random() * emojis.length)];
-
-            firework.style.left = Math.random() * 90 + "vw";
-
-            firework.style.top = Math.random() * 75 + "vh";
-
-            layer.appendChild(firework);
-
-            setTimeout(() => firework.remove(), 1600);
-
-        }, i * 300);
+function launchFirework() {
+    if (!fireworksCanvas || document.hidden) return;
+    const x = window.innerWidth * (0.12 + Math.random() * 0.76);
+    const y = window.innerHeight * (0.12 + Math.random() * 0.48);
+    const hue = [42, 48, 0, 135, 190, 285][Math.floor(Math.random() * 6)];
+    const count = 58 + Math.floor(Math.random() * 30);
+    for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.08;
+        const speed = 1.1 + Math.random() * 3.1;
+        fireworksParticles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 55 + Math.random() * 35,
+            maxLife: 90,
+            hue: hue + Math.random() * 22,
+            size: 1 + Math.random() * 2,
+            gravity: 0.018 + Math.random() * 0.025
+        });
     }
 }
 
+function animateFireworks() {
+    if (!fireworksCtx) return;
+    const w = window.innerWidth, h = window.innerHeight;
+    fireworksCtx.clearRect(0, 0, w, h);
+
+    fireworksParticles = fireworksParticles.filter(p => p.life > 0);
+    for (const p of fireworksParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.986;
+        p.vy *= 0.986;
+        p.life -= 1;
+        const alpha = Math.max(0, p.life / p.maxLife);
+        fireworksCtx.beginPath();
+        fireworksCtx.fillStyle = `hsla(${p.hue}, 100%, 70%, ${alpha})`;
+        fireworksCtx.shadowBlur = 12;
+        fireworksCtx.shadowColor = `hsla(${p.hue}, 100%, 65%, ${alpha})`;
+        fireworksCtx.arc(p.x, p.y, p.size * alpha, 0, Math.PI * 2);
+        fireworksCtx.fill();
+    }
+    fireworksCtx.shadowBlur = 0;
+    fireworksFrame = requestAnimationFrame(animateFireworks);
+}
+
+function dropTreeGlitter() {
+    const stage = document.getElementById("treeStage");
+    if (!stage) return;
+    const glitter = document.createElement("span");
+    glitter.className = "tree-glitter";
+    glitter.textContent = Math.random() > 0.45 ? "✦" : "·";
+    glitter.style.setProperty("--x", (12 + Math.random() * 76) + "%");
+    glitter.style.setProperty("--size", (8 + Math.random() * 12) + "px");
+    glitter.style.setProperty("--duration", (1.7 + Math.random() * 1.8) + "s");
+    glitter.style.setProperty("--drift", (-28 + Math.random() * 56) + "px");
+    stage.appendChild(glitter);
+    setTimeout(() => glitter.remove(), 3800);
+}
+
+function celebrateSirJi() {
+    if (celebrationStarted) return;
+    celebrationStarted = true;
+
+    const layer = document.getElementById("celebration");
+    const container = document.querySelector(".container");
+    layer.style.display = "block";
+    container.classList.add("celebration-mode");
+
+    fireworksCanvas = document.getElementById("fireworksCanvas");
+    fireworksCtx = fireworksCanvas.getContext("2d");
+    fireworksCanvas.style.display = "block";
+    resizeFireworksCanvas();
+    window.addEventListener("resize", resizeFireworksCanvas);
+
+    // Start with a few staggered bursts, then keep a gentle ongoing show.
+    launchFirework();
+    setTimeout(launchFirework, 450);
+    setTimeout(launchFirework, 950);
+    fireworksTimer = setInterval(() => {
+        launchFirework();
+        if (Math.random() > 0.45) setTimeout(launchFirework, 350);
+    }, 1150);
+    animateFireworks();
+
+    // Glitter appears to fall from the tree branches.
+    for (let i = 0; i < 34; i++) {
+        setTimeout(dropTreeGlitter, i * 115);
+    }
+    setInterval(dropTreeGlitter, 190);
+}
 
 // COUNTDOWN TIMER
 
@@ -791,14 +926,12 @@ if (Date.now() < birthdayDate) {
 }
 
     function playBirthdayManually() {
-    const music = document.getElementById("siteMusic");
-
-    music.pause();
-    music.src = "birthday.mp3";
-    music.load();
-
-    music.play().catch(error => {
-        console.log("Music could not play:", error);
+    const christmas = document.getElementById("christmasMusic");
+    const birthday = document.getElementById("birthdayMusic");
+    christmas.pause();
+    birthday.currentTime = 0;
+    birthday.play().catch(error => {
+        console.log("Birthday music could not start:", error);
     });
 }
     
