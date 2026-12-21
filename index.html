@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>For Sir Ji 🎄❤️</title>
 
 <style>
@@ -26,7 +25,6 @@ body {
 }
 
 /* Background stars */
-
 .stars {
     position: fixed;
     inset: 0;
@@ -40,7 +38,6 @@ body {
 }
 
 /* Snow */
-
 .snow {
     position: fixed;
     top: -20px;
@@ -58,7 +55,6 @@ body {
 }
 
 /* Main container */
-
 .container {
     min-height: 100vh;
     display: flex;
@@ -71,7 +67,6 @@ body {
 }
 
 /* Christmas lights */
-
 .lights {
     position: fixed;
     top: 0;
@@ -107,7 +102,6 @@ body {
 }
 
 /* Christmas tree */
-
 .tree {
     font-size: 65px;
     margin-bottom: 12px;
@@ -136,7 +130,6 @@ h1 {
 }
 
 /* Birthday card */
-
 .card {
     width: 100%;
     max-width: 550px;
@@ -179,7 +172,6 @@ button:hover {
 }
 
 /* Secret message */
-
 #message {
     display: none;
     margin-top: 25px;
@@ -206,7 +198,6 @@ button:hover {
 }
 
 /* Floating Christmas elements */
-
 .floating {
     position: fixed;
     bottom: -30px;
@@ -224,7 +215,6 @@ button:hover {
 }
 
 /* Countdown screen */
-
 #countdown-screen {
     position: fixed;
     inset: 0;
@@ -297,8 +287,12 @@ button:hover {
     margin-top: 25px;
 }
 
-/* Celebration */
+/* Music start button */
+#startMusicBtn {
+    margin-top: 25px;
+}
 
+/* Celebration */
 #celebration {
     position: fixed;
     inset: 0;
@@ -345,7 +339,6 @@ button:hover {
 }
 
 /* Mobile */
-
 @media(max-width:480px) {
     .card {
         padding: 28px 18px;
@@ -375,8 +368,7 @@ button:hover {
 
 <div class="stars"></div>
 
-<!-- Christmas lights -->
-
+<!-- CHRISTMAS LIGHTS -->
 <div class="lights">
     <span class="bulb"></span>
     <span class="bulb"></span>
@@ -389,7 +381,6 @@ button:hover {
 </div>
 
 <!-- COUNTDOWN SCREEN -->
-
 <div id="countdown-screen">
 
     <div class="countdown-content">
@@ -441,12 +432,15 @@ button:hover {
             🎄 25 December 🎄
         </div>
 
-    </div>
+        <!-- START MUSIC BUTTON -->
+        <button id="startMusicBtn" onclick="startMusic()">
+            🎄 Enter the Christmas Magic ❤️
+        </button>
 
+    </div>
 </div>
 
 <!-- BIRTHDAY SCREEN -->
-
 <div class="container" style="display:none;">
 
     <div class="tree">🎄</div>
@@ -518,20 +512,26 @@ button:hover {
 </div>
 
 <!-- FIREWORKS LAYER -->
-
 <div id="celebration"></div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="christmasMusic" loop preload="auto">
+    <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="birthdayMusic" loop preload="auto">
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
 
 <script>
 
 // SPECIAL MESSAGE
-
 function showMessage() {
     document.getElementById("message").style.display = "block";
 }
 
 
 // SNOWFALL
-
 function createSnow() {
 
     const snow = document.createElement("div");
@@ -556,7 +556,6 @@ setInterval(createSnow, 250);
 
 
 // FLOATING CHRISTMAS ELEMENTS
-
 function createHeart() {
 
     const heart = document.createElement("div");
@@ -581,7 +580,6 @@ setInterval(createHeart, 800);
 
 
 // FIREWORKS AND CONFETTI
-
 let celebrationStarted = false;
 
 function celebrateSirJi() {
@@ -603,7 +601,6 @@ function celebrateSirJi() {
     ];
 
     // CONFETTI
-
     for (let i = 0; i < 150; i++) {
 
         setTimeout(() => {
@@ -628,7 +625,6 @@ function celebrateSirJi() {
     }
 
     // FIREWORKS
-
     const emojis = ["🎆", "🎇", "✨", "🎄", "💖"];
 
     for (let i = 0; i < 25; i++) {
@@ -658,13 +654,68 @@ function celebrateSirJi() {
 // COUNTDOWN TIMER
 
 // 25 December 2026, 12:00 AM Indian Standard Time
-
 const birthdayDate = new Date(
     "2026-12-25T00:00:00+05:30"
 ).getTime();
 
 let countdownInterval;
 
+
+// MUSIC SYSTEM
+let musicStarted = false;
+
+function startMusic() {
+
+    if (musicStarted) return;
+
+    musicStarted = true;
+
+    const christmas =
+        document.getElementById("christmasMusic");
+
+    const birthday =
+        document.getElementById("birthdayMusic");
+
+    const button =
+        document.getElementById("startMusicBtn");
+
+    button.style.display = "none";
+
+    // If birthday time has already arrived
+    if (Date.now() >= birthdayDate) {
+
+        birthday.play().catch(error => {
+            console.log("Birthday music could not start:", error);
+        });
+
+    } else {
+
+        christmas.play().catch(error => {
+            console.log("Christmas music could not start:", error);
+        });
+    }
+}
+
+
+// SWITCH MUSIC AT MIDNIGHT
+function switchMusic() {
+
+    const christmas =
+        document.getElementById("christmasMusic");
+
+    const birthday =
+        document.getElementById("birthdayMusic");
+
+    christmas.pause();
+    christmas.currentTime = 0;
+
+    birthday.play().catch(error => {
+        console.log("Birthday music could not start:", error);
+    });
+}
+
+
+// UPDATE COUNTDOWN
 function updateCountdown() {
 
     const now = Date.now();
@@ -672,10 +723,14 @@ function updateCountdown() {
     const distance = birthdayDate - now;
 
     // BIRTHDAY HAS ARRIVED
-
     if (distance <= 0) {
 
         clearInterval(countdownInterval);
+
+        // Switch music at midnight
+        if (musicStarted) {
+            switchMusic();
+        }
 
         document.getElementById("countdown-screen").style.display = "none";
 
@@ -687,7 +742,6 @@ function updateCountdown() {
     }
 
     // CALCULATE TIME
-
     const days = Math.floor(
         distance / (1000 * 60 * 60 * 24)
     );
@@ -707,7 +761,6 @@ function updateCountdown() {
     );
 
     // DISPLAY TIME
-
     document.getElementById("days").innerText =
         String(days).padStart(2, "0");
 
@@ -723,7 +776,6 @@ function updateCountdown() {
 
 
 // START COUNTDOWN
-
 updateCountdown();
 
 if (Date.now() < birthdayDate) {
@@ -732,7 +784,6 @@ if (Date.now() < birthdayDate) {
         updateCountdown,
         1000
     );
-
 }
 
 </script>
