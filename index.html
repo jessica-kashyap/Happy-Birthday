@@ -458,6 +458,9 @@ button:hover {
 </head>
 
 <body>
+<div id="santaFlyover" aria-hidden="true">
+  <!-- Santa animation will appear here -->
+</div>
 
 <div class="stars"></div>
 
@@ -1009,6 +1012,53 @@ html, body, * {
   }, { passive: true });
 </script>
 
+
+<script type="module">
+import { createSantaSleigh } from
+"https://esm.sh/@fluritheme/santa-sleigh@1";
+
+const santa = createSantaSleigh({
+    interval: 45,
+    firstDelay: 600,
+    presents: 0
+});
+
+// 25 December 2026, 12:00 AM IST
+const santaStartTime = new Date(
+    "2026-12-25T00:00:00+05:30"
+).getTime();
+
+let santaStarted = false;
+
+function checkSanta() {
+
+    if (Date.now() >= santaStartTime && !santaStarted) {
+
+        santaStarted = true;
+
+        santa.fly();
+        setInterval(() => {
+            santa.fly();
+        }, 45000);
+
+    }
+
+}
+
+// Check every second
+checkSanta();
+
+const santaTimer = setInterval(() => {
+
+    checkSanta();
+
+    if (santaStarted) {
+        clearInterval(santaTimer);
+    }
+
+}, 1000);
+
+</script>
 
 </body>
 </html>
