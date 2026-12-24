@@ -937,5 +937,78 @@ if (Date.now() < birthdayDate) {
     
 </script>
 
+
+<style>
+  .glitter-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999999;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffd700;
+    box-shadow: 0 0 6px 2px #ffd700;
+    animation: glitterFade 1s ease-out forwards;
+  }
+
+  @keyframes glitterFade {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-20px) scale(0);
+    }
+  }
+ 
+
+/* Hide default cursor */
+html, body, * {
+  cursor: none !important;
+}
+
+</style>
+
+
+<script>
+  function createGlitter(x, y) {
+    for (let i = 0; i < 2; i++) {
+      const particle = document.createElement("div");
+      particle.className = "glitter-particle";
+
+      particle.style.left =
+        (x + Math.random() * 16 - 8) + "px";
+
+      particle.style.top =
+        (y + Math.random() * 16 - 8) + "px";
+
+      document.body.appendChild(particle);
+
+      setTimeout(() => particle.remove(), 1000);
+    }
+  }
+
+  // Desktop effect
+  document.addEventListener("mousemove", function(e) {
+    createGlitter(e.clientX, e.clientY);
+  });
+
+  // Mobile touch effect
+  document.addEventListener("touchmove", function(e) {
+    for (const touch of e.changedTouches) {
+      createGlitter(touch.clientX, touch.clientY);
+    }
+  }, { passive: true });
+
+  // Mobile tap effect
+  document.addEventListener("touchstart", function(e) {
+    for (const touch of e.changedTouches) {
+      createGlitter(touch.clientX, touch.clientY);
+    }
+  }, { passive: true });
+</script>
+
+
 </body>
 </html>
